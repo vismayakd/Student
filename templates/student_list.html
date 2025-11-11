@@ -1,0 +1,27 @@
+{% extends 'index.html'%}
+{% block content %}
+<div class="container-fluid mx-4">
+    <h3>STUDENT LIST</h3>
+    <button class="btn btn-outline-primary">
+        <a href="{% url 'student_add'%}">Add Student</a> </button>
+    <table class="table-responsive table-bordered mt-4 p-4">
+        <thead class="table-info">
+            <th>NAME</th>
+            <th>EMAil</th>
+            <th>COURSE</th>
+            <th>FEEDBACK</th>
+        </thead>
+        {% for stud in students %}
+            <tr>
+
+                <td>{{stud.name}}</td>
+                <td>{{stud.email}}</td>
+                <td>{{stud.course}}</td>
+                <td><button class="btn btn-outline-success btn-sm">
+                    <a href="{% url 'add_feedback' stud.id%}">Feedback</a></button></td>
+
+            </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

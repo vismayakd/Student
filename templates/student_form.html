@@ -1,0 +1,13 @@
+{% extends 'index.html'%}
+ {% load crispy_forms_tags %}
+{% block content%}
+<div class="container mt-4">
+    <h3>ADD STUDENT</h3>
+    <form class="form-control w-50" method="post" autocomplete="off">
+        {% csrf_token%}
+        {{form|crispy}}
+        <button type="submit" class="btn btn-primary mx-auto mt-2">SAVE</button>
+    </form>
+</div>
+
+{% endblock %}

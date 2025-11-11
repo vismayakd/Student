@@ -1,0 +1,38 @@
+{% extends 'index.html'%}
+
+{% block content%}
+
+<div class="container-fluid mx-4">
+    <h3>FEEDBACK</h3>
+    {% if feedback %}
+        <table class="table-responsive table-bordered mt-4 p-4">
+            <thead class="table-info">
+                <th> STUDENT NAME</th>
+                <th>COMMENTS</th>
+                <th>RATING</th>
+            
+            </thead>
+            {% for f in feedback %}
+                <tr>
+
+                    <td>{{f.student.name}}</td>
+                    <td>{{f.comments}}</td>
+                    <td>{{f.rating}}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No feedbacks yet</p>
+    {% endif %}
+</div>
+<div class="container mb-2">
+    <p>Total students : {{number}}</p>
+    <p>Average Rating : {{avg_rating}}</p>
+    <p>Low Ratings</p>
+    <ul>
+        {% for s in rate_less %}
+            <li>{{s.name}}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'index.html'%}
+{% block content %}
+    <nav class="navbar navbar-expand-lg bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">Avodha</a>
+            <div class="navbar-nav fs-5">
+
+                <a class="nav-link text-white" href="{% url 'student_list' %}">STUDENT</a>
+                <a class="nav-link text-white" href="{% url 'feedback' %}">FEEDBACK</a>
+
+            </div>
+
+        </div>
+    </nav>
+    <h1 class="text-success text-center">WELCOME TO AVODHA</h1>
+{% endblock %}

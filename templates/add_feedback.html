@@ -1,0 +1,17 @@
+{% extends 'index.html'%}
+{% block content %}
+
+<div class="container border-1 mt-4">
+    <h4>FEEDBACK</h4>
+    <form method="post">
+        {% csrf_token%}
+        <label for="Comment">Comment</label><br>
+        <textarea row="3" placeholder="Add your comments here" name="comment"></textarea><br>
+
+        <label>Rating out of 5</label><br>
+        <input type="number" max="5" name="rating"><br><br>
+        <button type="submit" class="btn btn-primary mx-auto mt-2">ADD</button>
+
+    </form>
+</div>
+{% endblock %}
